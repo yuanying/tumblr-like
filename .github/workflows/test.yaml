@@ -20,5 +20,5 @@ jobs:
       # and minitest, which comes with Ruby.
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "4.0"
+          ruby-version: "4.1"
       - run: ruby .github/release/plan_test.rb
