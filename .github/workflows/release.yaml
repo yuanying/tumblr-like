@@ -76,7 +76,7 @@ jobs:
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "4.0"
+          ruby-version: "4.1"
       - id: plan
         env:
           RELEASED_BY: "${{ github.event_name == 'pull_request' && format('the merge of pull request #{0}', github.event.pull_request.number) || 'the weekly workflow' }}"
