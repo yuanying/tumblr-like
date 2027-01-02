@@ -1,6 +1,6 @@
 # docker build -t ghcr.io/yuanying/tumblr-like .
 # docker run -d -v /volumes/downloads:/usr/src/app/contents ghcr.io/yuanying/tumblr-like
-FROM ruby:4.0-slim AS builder
+FROM ruby:4.1-slim AS builder
 
 # git fetches tumblr_client, which is pinned to a tag on GitHub.
 RUN apt-get update \
@@ -12,7 +12,7 @@ COPY Gemfile Gemfile.lock ./
 ENV BUNDLE_JOBS=4 BUNDLE_FROZEN=true
 RUN bundle install
 
-FROM ruby:4.0-slim
+FROM ruby:4.1-slim
 LABEL org.opencontainers.image.source="https://github.com/yuanying/tumblr-like" \
       maintainer="O. Yuanying <yuan-docker@fraction.jp>"
 
